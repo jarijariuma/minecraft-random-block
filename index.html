@@ -1,0 +1,21 @@
+<script>
+const params = new URLSearchParams(location.search);
+const items = (params.get("items") || "Diamond,Emerald,Gold_Ingot,Iron_Ingot,Netherite_Ingot")
+  .split(",")
+  .filter(Boolean);
+
+document.getElementById("count").textContent =
+  "抽選対象：" + items.length + "種類";
+
+document.getElementById("draw").onclick = () => {
+  const item = items[Math.floor(Math.random() * items.length)];
+  const url = "https://minecraft.wiki/w/" + encodeURIComponent(item);
+
+  window.open(url, "_blank");
+  document.getElementById("result").textContent =
+    "選ばれたアイテム：" + item;
+};
+</script>
+
+</body>
+</html>
