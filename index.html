@@ -5,43 +5,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minecraft Wiki ランダム抽選</title>
-<style>
-body {
-  font-family: sans-serif;
-  text-align: center;
-  padding: 60px 20px;
-}
-button {
-  padding: 12px 25px;
-  font-size: 18px;
-  cursor: pointer;
-}
-</style>
 </head>
 <body>
 
-<h1>Minecraft Wiki ランダム抽選</h1>
-<p id="count"></p>
-<button id="draw">ランダムに選ぶ</button>
-<p id="result"></p>
+<p>ランダムにアイテムを選択しています...</p>
 
 <script>
 const params = new URLSearchParams(location.search);
-const items = (params.get("items") || "Diamond,Emerald,Gold_Ingot,Iron_Ingot,Netherite_Ingot")
+
+const items = (params.get("items") ||
+  "Diamond,Emerald,Gold_Ingot,Iron_Ingot,Netherite_Ingot")
   .split(",")
   .filter(Boolean);
 
-document.getElementById("count").textContent =
-  "抽選対象：" + items.length + "種類";
-
-document.getElementById("draw").onclick = () => {
+if (items.length > 0) {
   const item = items[Math.floor(Math.random() * items.length)];
-  const url = "https://minecraft.wiki/w/" + encodeURIComponent(item);
 
-  window.open(url, "_blank");
-  document.getElementById("result").textContent =
-    "選ばれたアイテム：" + item;
-};
+  const url = "https://minecraft.wiki/w/" +
+    encodeURIComponent(item);
+
+  location.replace(url);
+} else {
+  document.body.textContent = "抽選対象がありません。";
+}
 </script>
 
 </body>
